@@ -75,12 +75,6 @@ Contains simulation results, raw experimental data, and processed data for all m
 
 ### Supplementary Figures
 
-#### `Figures/Fig.S1/`
-- **Content**: Particle size analysis
-- **File Format**: `.xlsx` (Microsoft Excel)
-- **Files**:
-  - `ParticleSize.xlsx` - Experimental particle size measurements
-
 #### `Figures/Fig.S2 -- carton/`
 - **Content**: empty as the figure is just a cartoon representations for structural illustrations
 
@@ -205,7 +199,7 @@ The data includes simulations and analysis of the following photosynthetic membr
 - **Structural files (`.pdb`)**: 5 structures
 - **Clash matrices (`.npy`)**: 15 matrices
 - **Processed data dictionaries (`.pkl`)**: ~20 files
-- **Raw experimental data (`.xlsx`)**: 3 files
+- **Raw experimental data (`.xlsx`)**: 2 files
 
 ---
 
