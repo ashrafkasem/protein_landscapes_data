@@ -40,38 +40,56 @@ Contains simulation results, raw experimental data, and processed data for all m
 - **Subdirectories**:
   - `A/` - Panel A data - 3D clash function calculations for C2S2M2 protein pair
     - **File Format**: `.npy` (NumPy array)
-  - `B/` - Panel B data with multiple simulation scenarios:
+  - `B/` - Panel B annealing data with multiple simulation scenarios:
     - `no_swapping_assume_c2s2/` - Simulations assuming C2S2 complex without protein swapping (5 iterations: iter0-4)
     - `no_swapping_assume_c2s2m2/` - Simulations assuming C2S2M2 complex without protein swapping (5 iterations: iter0-4)
         - `WDS_10131Results.npz` is the membrane file shown in the on-set figure
     - `swap_size_dependent/` - Biochemical membrane model with size-dependent protein swapping simulations (5 iterations: iter0-4)
     - `swapping_biochem_noC2/` - Biochemical membrane model without C2 supercomplex with size-dependent protein swapping simulations (5 iterations: iter0-4)
     - **File Format**: `.npz` files in each iteration directory (NumPy compressed arrays)
+    - **Data Keys used**:  
+      - 'list_u_tot': evolution for the total membrane potential (number of clashes)
+      - 'list_kBT': list of kBT
   - `C/` - Panel C data - cumulative values dictionary for different simulation scenarios and experimental data
     - **File Format**: `.pkl` (Python pickle files)
+    - **Data Keys used**:  no keys are needed
   - `D/` - Panel D data - six membrane files, each containing list of proteins with their center of mass location, type, and orientations
     - **File Format**: `.npz` files (NumPy compressed arrays)
+    - **Data Keys used**: 
+      - 'list_pos': list of center of mass positions of all proteins
+      - 'list_R2_orient': list of the R2 orientaion of all proteins
+      - 'list_protein_type': list with protein types
+      - 'list_protein_area': list with all protein areas
+      - 'membrane_size': size of the membrane
+      - 'U_tot': membrane's total potential (total number of clashes within the memebrane) 
   - `E/` - Panel E data - dictionary containing the sizes of ['cytb6f', 'others']
     - **File Format**: `.pkl` (Python pickle file)
+    - **Data Keys used**: no keys are needed
 
 #### `Figures/Fig.3/`
 - **Content**: Radial Distribution Function (RDF) and Nearest Neighbor Distribution Function (NNDF) analysis
 - **Subdirectories**:
   - `A/` - Contains RDF/NNDF data dictionaries and membrane simulation snapshots for C2S2 model
     - **File Formats**: `.pkl` (RDF_NNDF_Data_Dict.pkl) and `.npz` (membrane snapshot)
+    - **Data Keys used**:
+      - level 1 keys are: ['WT Dark', 'c2s2']
+      - level 2 keys are: ['data_name', 'bin_centers', 'rdf_min_size', 'mean_rdf', 'std_rdf', 'count', 'rdf_list', 'nndf_bin_centers', 'nndf_min_size', 'mean_nndf', 'std_nndf', 'nndf_list', 'rho_of_r_bin_centers', 'rho_of_r_min_size', 'mean_rho_of_r', 'std_rho_of_r', 'hist_rho_of_r', 'color', 'alpha', 'membrane_area', 'phi_list', 'delta_phi']
   - `B/` - Contains RDF/NNDF data dictionaries and membrane simulation snapshots for C2S2M2 model
     - **File Formats**: `.pkl` (RDF_NNDF_Data_Dict.pkl) and `.npz` (membrane snapshot)
+    - **Data Keys used**: same as `A`
   - `C/` - Contains RDF/NNDF data dictionaries and membrane simulation snapshots for Biochemical mix model
     - **File Formats**: `.pkl` (RDF_NNDF_Data_Dict.pkl) and `.npz` (membrane snapshot)
-
+    - **Data Keys used**: same as `A`
 #### `Figures/Fig.4/`
 - **Content**: Contains RDF/NNDF/NNADF data dictionaries for Biochemical mix model with more details
 - **File Format**: `.pkl` (Python pickle file - RDF_NNDF_Data_Dict.pkl)
+- **Data Keys used**: same as `Fig.3 A`
 
 #### `Figures/Fig.5/`
 - **Content**: Contains RDF/NNDF/NNADF data dictionaries for Biochemical mix with 50% cytb6f model
 - **File Format**: `.pkl` (Python pickle file - RDF_NNDF_Data_Dict.pkl)
 - **Description**: Processed radial and nearest neighbor distribution data
+- **Data Keys used**: same as `Fig.3 A`
 
 ### Supplementary Figures
 
@@ -86,8 +104,10 @@ Contains simulation results, raw experimental data, and processed data for all m
 - **Subdirectories**:
   - `A/` - NNDF and RDF distributions for LHCII
     - **File Format**: `.pkl` (Python pickle file - RDF_NNDF_Data_Dict.pkl)
+    - **Data Keys used**: same as `Fig.3 A`
   - `B/` - NNDF and RDF distributions for PSII
     - **File Format**: `.pkl` (Python pickle file - RDF_NNDF_Data_Dict.pkl)
+    - **Data Keys used**: same as `Fig.3 A`
 
 #### `Figures/Fig.S5-S6-S7/`
 - **Content**: Combined data for supplementary figures 5, 6, and 7
@@ -97,6 +117,7 @@ Contains simulation results, raw experimental data, and processed data for all m
   - `RDF_NNDF_Data_Dict_C2S2.pkl` - C2S2 only
   - `RDF_NNDF_Data_Dict_C2S2M2.pkl` - C2S2M2 only
   - `RDF_NNDF_Data_Dict_C2S2M2_C2S2_C2.pkl` - Mixed C2S2M2, C2S2, and C2 compositions
+- **Data Keys used**: same as `Fig.3 A`
 
 #### `Figures/Fig.S8/`
 - **Content**: Raw experimental data
@@ -124,7 +145,7 @@ Contains simulation results, structural files, and analysis data corresponding t
   - `No C2S2/` - Simulations without C2S2 complex
   - `No cyt b6f/` - Simulations without cytochrome b6f
 - **Description**: Each file contains simulation outputs with protein locations, types, and orientations
-
+- **Data Keys used**: Same as `Fig.2 D`
 #### `Tables/Table.2 -- input parameters/`
 - **Content**: Input parameters for simulations (currently empty - described in manuscript)
 
@@ -136,6 +157,7 @@ Contains simulation results, structural files, and analysis data corresponding t
   - `RDF_NNDF_Data_Dict_C2S2.pkl` - C2S2 model
   - `RDF_NNDF_Data_Dict_C2S2M2.pkl` - C2S2M2 model
   - `RDF_NNDF_Data_Dict_C2S2M2_C2S2_C2.pkl` - Mixed complexes model
+- **Data Keys used**: same as `Fig.3 A`
 
 ### Supplementary Tables
 
@@ -148,6 +170,7 @@ Contains simulation results, structural files, and analysis data corresponding t
   - `6rqf_cytb6f_dimer_opm.pdb` - Cytochrome b6f dimer structure
   - `7oui_c2_opm.pdb` - C2 core complex structure
   - `7oui_c2s2_opm.pdb` - C2S2 supercomplex structure
+- **Data Keys used**: no keys needed 
 
 #### `Tables/Table.S2/`
 - **Content**: Clash matrices for protein-protein interactions
@@ -158,6 +181,7 @@ Contains simulation results, structural files, and analysis data corresponding t
   - `clash_3d_c2s2m2_c2.npy`, `clash_3d_c2s2m2_c2s2.npy`, `clash_3d_c2s2m2_c2s2m2.npy`, `clash_3d_c2s2m2_cytb6f.npy`, `clash_3d_c2s2m2_lhcii.npy`
   - `clash_3d_cytb6f_cytb6f.npy`, `clash_3d_cytb6f_lhcii.npy`
   - `clash_3d_lhcii_lhcii.npy`
+- **Data Keys used**: no keys needed 
 
 #### `Tables/Table.S3 -- input parameters/`
 - **Content**: Input parameters for supplementary simulations (currently empty - described in manuscript)
